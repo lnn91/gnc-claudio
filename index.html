@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GNC Claudio — Taller Especializado en GNC</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #1a7a3c;
+    --verde-claro: #24a852;
+    --verde-oscuro: #0f4f26;
+    --negro: #0e0e0e;
+    --gris-oscuro: #1a1a1a;
+    --gris-medio: #2e2e2e;
+    --gris-texto: #aaaaaa;
+    --blanco: #f5f5f0;
+    --acento: #e8f5ec;
+    --font-titulo: 'Oswald', sans-serif;
+    --font-cuerpo: 'Source Sans 3', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-cuerpo);
+    background: var(--negro);
+    color: var(--blanco);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(14,14,14,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(26,122,60,0.3);
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: var(--font-titulo);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--blanco);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--verde-claro); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+
+  nav ul a {
+    color: var(--gris-texto);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--verde-claro); }
+
+  /* HERO */
+  #inicio {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(135deg, rgba(26,122,60,0.12) 0%, transparent 50%),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(26,122,60,0.04) 60px,
+        rgba(26,122,60,0.04) 61px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(26,122,60,0.04) 60px,
+        rgba(26,122,60,0.04) 61px
+      );
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(26,122,60,0.2);
+    border: 1px solid rgba(26,122,60,0.5);
+    color: var(--verde-claro);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-titulo {
+    font-family: var(--font-titulo);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-titulo span {
+    color: var(--verde-claro);
+    display: block;
+  }
+
+  .hero-subtitulo {
+    font-size: 1.15rem;
+    color: var(--gris-texto);
+    font-weight: 300;
+    max-width: 540px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primario {
+    background: var(--verde);
+    color: #fff;
+    padding: 14px 32px;
+    text-decoration: none;
+    font-family: var(--font-titulo);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.1s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primario:hover { background: var(--verde-claro); transform: translateY(-1px); }
+
+  .btn-secundario {
+    background: transparent;
+    color: var(--blanco);
+    padding: 14px 32px;
+    text-decoration: none;
+    font-family: var(--font-titulo);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    border: 1px solid rgba(245,245,240,0.25);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-secundario:hover {
+    border-color: var(--verde-claro);
+    background: rgba(26,122,60,0.1);
+  }
+
+  .hero-datos {
+    margin-top: 4rem;
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .dato {
+    border-left: 2px solid var(--verde);
+    padding-left: 1rem;
+  }
+
+  .dato-numero {
+    font-family: var(--font-titulo);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--blanco);
+    line-height: 1;
+  }
+
+  .dato-label {
+    font-size: 0.8rem;
+    color: var(--gris-texto);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* SECTION BASE */
+  section {
+    padding: 6rem 2rem;
+  }
+
+  .contenedor {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--verde-claro);
+    margin-bottom: 1rem;
+  }
+
+  .section-titulo {
+    font-family: var(--font-titulo);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--gris-texto);
+    font-size: 1rem;
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 3.5rem;
+  }
+
+  /* NOSOTROS */
+  #nosotros { background: var(--gris-oscuro); }
+
+  .nosotros-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .nosotros-texto p {
+    color: var(--gris-texto);
+    font-weight: 300;
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+  }
+
+  .nosotros-destacado {
+    border-left: 3px solid var(--verde);
+    padding: 1rem 1.5rem;
+    background: rgba(26,122,60,0.08);
+    border-radius: 0 4px 4px 0;
+    margin-top: 1.5rem;
+    color: var(--blanco) !important;
+    font-style: italic;
+  }
+
+  .caracteristicas {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .caracteristica {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .caract-icono {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    background: rgba(26,122,60,0.15);
+    border: 1px solid rgba(26,122,60,0.3);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .caract-icono svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--verde-claro);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .caract-texto h4 {
+    font-family: var(--font-titulo);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    margin-bottom: 4px;
+  }
+
+  .caract-texto p {
+    font-size: 0.9rem;
+    color: var(--gris-texto);
+    font-weight: 300;
+  }
+
+  /* SERVICIOS */
+  #servicios { background: var(--negro); }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: rgba(26,122,60,0.15);
+    border: 1.5px solid rgba(26,122,60,0.15);
+  }
+
+  .servicio-card {
+    background: var(--negro);
+    padding: 2rem 1.75rem;
+    transition: background 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .servicio-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--verde-claro);
+    transition: height 0.3s;
+  }
+
+  .servicio-card:hover { background: var(--gris-oscuro); }
+  .servicio-card:hover::before { height: 100%; }
+
+  .servicio-num {
+    font-family: var(--font-titulo);
+    font-size: 3rem;
+    font-weight: 700;
+    color: rgba(26,122,60,0.2);
+    line-height: 1;
+    margin-bottom: 1rem;
+    transition: color 0.25s;
+  }
+
+  .servicio-card:hover .servicio-num { color: rgba(36,168,82,0.35); }
+
+  .servicio-titulo {
+    font-family: var(--font-titulo);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+    color: var(--blanco);
+  }
+
+  .servicio-desc {
+    font-size: 0.9rem;
+    color: var(--gris-texto);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .servicio-tag {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--verde-claro);
+    border: 1px solid rgba(26,122,60,0.4);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* CONTACTO */
+  #contacto { background: var(--gris-oscuro); }
+
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contacto-info h3 {
+    font-family: var(--font-titulo);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+    color: var(--verde-claro);
+    text-transform: uppercase;
+  }
+
+  .contacto-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+
+  .contacto-icono {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    background: rgba(26,122,60,0.15);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contacto-icono svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--verde-claro);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contacto-item-texto p {
+    font-weight: 400;
+    color: var(--blanco);
+    margin-bottom: 2px;
+  }
+
+  .contacto-item-texto small {
+    color: var(--gris-texto);
+    font-size: 0.85rem;
+  }
+
+  .whatsapp-cta {
+    margin-top: 2rem;
+    background: rgba(37,211,102,0.1);
+    border: 1px solid rgba(37,211,102,0.3);
+    border-radius: 4px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .whatsapp-cta:hover { background: rgba(37,211,102,0.18); }
+
+  .whatsapp-cta svg {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    fill: #25d366;
+  }
+
+  .whatsapp-cta span {
+    color: var(--blanco);
+    font-weight: 400;
+  }
+
+  .whatsapp-cta strong {
+    display: block;
+    font-weight: 600;
+    color: #25d366;
+    font-size: 1rem;
+    margin-bottom: 2px;
+  }
+
+  .horarios-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .horarios-tabla td {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .horarios-tabla td:last-child {
+    text-align: right;
+    color: var(--verde-claro);
+    font-weight: 600;
+  }
+
+  .horarios-tabla td:first-child { color: var(--gris-texto); }
+
+  /* FOOTER */
+  footer {
+    background: var(--negro);
+    border-top: 1px solid rgba(26,122,60,0.2);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--gris-texto);
+  }
+
+  footer strong { color: var(--verde-claro); }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    nav ul { display: none; }
+    .nosotros-grid { grid-template-columns: 1fr; }
+    .contacto-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-datos { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#inicio" class="nav-logo">GNC <span>Claudio</span></a>
+  <ul>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Taller Especializado en GNC · Respaldado por Universo SRL</div>
+    <h1 class="hero-titulo">
+      GNC Claudio,<br>
+      <span>a tu servicio</span>
+    </h1>
+    <p class="hero-subtitulo">
+      Renovaciones de obleas, pruebas hidráulicas y equipamiento GNC para vehículos. Más de 25 años acompañando a los conductores de Córdoba.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5493549470455?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio" class="btn-primario">Escribinos por WhatsApp</a>
+      <a href="#servicios" class="btn-secundario">Ver servicios</a>
+    </div>
+    <div class="hero-datos">
+      <div class="dato">
+        <div class="dato-numero">+25</div>
+        <div class="dato-label">Años de experiencia</div>
+      </div>
+      <div class="dato">
+        <div class="dato-numero">2</div>
+        <div class="dato-label">Sucursales</div>
+      </div>
+      <div class="dato">
+        <div class="dato-numero">100%</div>
+        <div class="dato-label">Certificados oficiales</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="contenedor">
+    <div class="nosotros-grid">
+      <div class="nosotros-texto">
+        <div class="section-label">Quiénes somos</div>
+        <h2 class="section-titulo">Tu taller de confianza para el GNC</h2>
+        <p>GNC Claudio es un taller especializado en gas natural comprimido con dos sucursales en la provincia de Córdoba. Nos dedicamos a la instalación de equipos GNC en vehículos y todo lo que sigue: renovaciones de obleas, reparaciones, pruebas hidráulicas y mantenimiento del sistema.</p>
+        <p>Contamos con técnicos habilitados para emitir obleas vigentes, realizar pruebas hidráulicas reglamentarias y diagnosticar cualquier problema en tu sistema de GNC.</p>
+        <p>Trabajamos con el respaldo de <strong style="color:var(--verde-claro)">Universo SRL</strong>, nuestra empresa socia, que es distribuidora oficial de servicios de obleas y pruebas hidráulicas para talleres GNC, además de proveer equipamiento e insumos para el rubro — lo que nos garantiza stock, agilidad y precios competitivos sin depender de terceros.</p>
+        <blockquote class="nosotros-destacado">
+          "Trabajamos con seriedad y rapidez para que vuelvas a la ruta lo antes posible."
+        </blockquote>
+      </div>
+      <div class="caracteristicas">
+        <div class="caracteristica">
+          <div class="caract-icono">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="caract-texto">
+            <h4>Respaldados por Universo SRL</h4>
+            <p>Empresa socia distribuidora oficial de obleas, pruebas hidráulicas, equipamiento e insumos para talleres GNC.</p>
+          </div>
+        </div>
+        <div class="caracteristica">
+          <div class="caract-icono">
+            <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="caract-texto">
+            <h4>Técnicos habilitados</h4>
+            <p>Personal certificado por organismos oficiales para emitir documentación válida.</p>
+          </div>
+        </div>
+        <div class="caracteristica">
+          <div class="caract-icono">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="caract-texto">
+            <h4>Obleas oficiales</h4>
+            <p>Emitimos obleas con validez legal para circular en todo el país.</p>
+          </div>
+        </div>
+        <div class="caracteristica">
+          <div class="caract-icono">
+            <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <div class="caract-texto">
+            <h4>Turnos rápidos</h4>
+            <p>Sistema de turnos por WhatsApp para que no pierdas tiempo esperando.</p>
+          </div>
+        </div>
+        <div class="caracteristica">
+          <div class="caract-icono">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>
+          </div>
+          <div class="caract-texto">
+            <h4>Atención personalizada</h4>
+            <p>Te asesoramos en cada paso, sin tecnicismos innecesarios.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="contenedor">
+    <div class="section-label">Lo que hacemos</div>
+    <h2 class="section-titulo">Nuestros servicios</h2>
+    <p class="section-desc">Todo lo que necesitás para mantener tu vehículo en regla y funcionando correctamente con GNC.</p>
+    <div class="servicios-grid">
+
+      <div class="servicio-card">
+        <div class="servicio-num">01</div>
+        <h3 class="servicio-titulo">Renovación de Oblea</h3>
+        <p class="servicio-desc">Tramitamos la renovación de tu oblea GNC antes del vencimiento. Revisión completa del sistema, documentación y emisión del certificado oficial.</p>
+        <span class="servicio-tag">Obligatorio todos los años</span>
+      </div>
+
+      <div class="servicio-card">
+        <div class="servicio-num">02</div>
+        <h3 class="servicio-titulo">Prueba Hidráulica</h3>
+        <p class="servicio-desc">Ensayo de presión reglamentario del cilindro de GNC. Verificamos que el cilindro esté en condiciones óptimas de seguridad para su uso.</p>
+        <span class="servicio-tag">Obligatorio cada 5 años</span>
+      </div>
+
+      <div class="servicio-card">
+        <div class="servicio-num">03</div>
+        <h3 class="servicio-titulo">Reparación y Pérdida de Gas</h3>
+        <p class="servicio-desc">Diagnóstico y reparación de fugas en el sistema GNC. Atendemos urgencias con turnos priorizados para que no quedes sin combustible.</p>
+        <span class="servicio-tag">Turno prioritario disponible</span>
+      </div>
+
+      <div class="servicio-card">
+        <div class="servicio-num">04</div>
+        <h3 class="servicio-titulo">Presupuesto de Equipo</h3>
+        <p class="servicio-desc">Asesoramiento y cotización para instalar GNC en tu vehículo por primera vez. Te explicamos qué kit se adapta mejor a tu auto y uso.</p>
+        <span class="servicio-tag">Asesoramiento sin cargo</span>
+      </div>
+
+      <div class="servicio-card">
+        <div class="servicio-num">05</div>
+        <h3 class="servicio-titulo">Otras Consultas</h3>
+        <p class="servicio-desc">¿Tenés una duda sobre tu instalación GNC? Nuestros técnicos te orientan por WhatsApp antes de que vengas al taller.</p>
+        <span class="servicio-tag">Respuesta en el día</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contenedor">
+    <div class="section-label">Encontranos</div>
+    <h2 class="section-titulo">Contacto y horarios</h2>
+    <div class="contacto-grid">
+
+      <div>
+        <div class="contacto-info">
+          <h3>Datos de contacto</h3>
+          <div class="contacto-item">
+            <div class="contacto-icono">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contacto-item-texto">
+              <p>Sucursal Cruz del Eje</p>
+              <small>Universo SRL — comparte predio con GNC Claudio · <a href="https://www.google.com/maps/place/Universo+GNC/@-30.740295,-64.8047941,17.13z" target="_blank" style="color:var(--verde-claro);text-decoration:none;">Ver en Google Maps →</a></small>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <div class="contacto-icono">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contacto-item-texto">
+              <p>Sucursal Capilla del Monte</p>
+              <small>GNC Claudio solo taller · <a href="https://www.google.com/maps/place/Gnc+Claudio+solo+taller/@-30.8539663,-64.5304455,18.75z" target="_blank" style="color:var(--verde-claro);text-decoration:none;">Ver en Google Maps →</a></small>
+            </div>
+          </div>
+        </div>
+
+        <h3>Escribinos por WhatsApp</h3>
+        <a href="https://wa.me/5493549470455?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio" class="whatsapp-cta">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <div>
+            <strong>GNC Claudio — General</strong>
+            <span>3549 47-0455</span>
+          </div>
+        </a>
+        <a href="https://wa.me/5493549470451?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio" class="whatsapp-cta" style="margin-top:0.75rem">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <div>
+            <strong>Sucursal Cruz del Eje</strong>
+            <span>3549 47-0451</span>
+          </div>
+        </a>
+        <a href="https://wa.me/5493548578745?text=Hola%2C%20quiero%20consultar%20por%20un%20servicio" class="whatsapp-cta" style="margin-top:0.75rem">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <div>
+            <strong>Sucursal Capilla del Monte</strong>
+            <span>3548 57-8745</span>
+          </div>
+        </a>
+      </div>
+
+      <div>
+        <div class="contacto-info">
+          <h3>Horarios de atención</h3>
+          <table class="horarios-tabla">
+            <tr><td>Lunes a Viernes</td><td>9:00 — 18:00</td></tr>
+            <tr><td>Sábados</td><td>Cerrado</td></tr>
+            <tr><td>Domingos</td><td>Cerrado</td></tr>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong>GNC Claudio</strong> · Taller Especializado en GNC · Córdoba, Argentina</p>
+</footer>
+
+</body>
+</html>
